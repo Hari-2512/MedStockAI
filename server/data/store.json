@@ -1,0 +1,1718 @@
+{
+  "meta": {
+    "systemName": "MedStockAI",
+    "prototypeDisclaimer": "Simulated Prototype Only — Calculations use deterministic heuristics on simulated facility data and are not clinically validated.",
+    "seededAt": "2026-12-09T15:15:45.097Z",
+    "seedAsOfDate": "2026-12-09"
+  },
+  "facilities": [
+    {
+      "id": "fac-a",
+      "code": "FAC-A",
+      "name": "Facility A – District General Hospital",
+      "shortName": "Facility A (District General)",
+      "type": "Acute Care Hospital",
+      "region": "North District",
+      "leadTimeDays": 4,
+      "bedCount": 240,
+      "contact": "Dr. Elena Rostova · Pharmacy Lead",
+      "networkPos": {
+        "x": 20,
+        "y": 24
+      }
+    },
+    {
+      "id": "fac-b",
+      "code": "FAC-B",
+      "name": "Facility B – Regional Medical Hub",
+      "shortName": "Facility B (Regional Hub)",
+      "type": "Regional Depot & Teaching Hospital",
+      "region": "Central Metro",
+      "leadTimeDays": 2,
+      "bedCount": 520,
+      "contact": "Marcus Vance · Supply Director",
+      "networkPos": {
+        "x": 50,
+        "y": 50
+      }
+    },
+    {
+      "id": "fac-c",
+      "code": "FAC-C",
+      "name": "Facility C – Rural Community Clinic",
+      "shortName": "Facility C (Rural Clinic)",
+      "type": "Primary Health Clinic",
+      "region": "East Valley",
+      "leadTimeDays": 6,
+      "bedCount": 48,
+      "contact": "Nurse Priya Nair · Clinic Coordinator",
+      "networkPos": {
+        "x": 82,
+        "y": 26
+      }
+    },
+    {
+      "id": "fac-d",
+      "code": "FAC-D",
+      "name": "Facility D – Maternal & Pediatric Center",
+      "shortName": "Facility D (Maternal Center)",
+      "type": "Specialty Clinic",
+      "region": "West Highland",
+      "leadTimeDays": 5,
+      "bedCount": 95,
+      "contact": "Dr. Samuel Okafor · Chief Pharmacist",
+      "networkPos": {
+        "x": 24,
+        "y": 78
+      }
+    }
+  ],
+  "transportMatrix": {
+    "fac-a": {
+      "fac-a": 0,
+      "fac-b": 4,
+      "fac-c": 9,
+      "fac-d": 7
+    },
+    "fac-b": {
+      "fac-a": 4,
+      "fac-b": 0,
+      "fac-c": 6,
+      "fac-d": 5
+    },
+    "fac-c": {
+      "fac-a": 9,
+      "fac-b": 6,
+      "fac-c": 0,
+      "fac-d": 11
+    },
+    "fac-d": {
+      "fac-a": 7,
+      "fac-b": 5,
+      "fac-c": 11,
+      "fac-d": 0
+    }
+  },
+  "medicines": [
+    {
+      "id": "med-x",
+      "code": "MED-X",
+      "name": "Medicine X",
+      "genericName": "Amoxicillin 500mg Capsules",
+      "category": "Antibiotic",
+      "unit": "packs",
+      "safetyStockDays": 5,
+      "unitCost": 4.5,
+      "storageCondition": "Ambient (15–25°C)"
+    },
+    {
+      "id": "med-ins",
+      "code": "MED-INS",
+      "name": "Insulin Glargine 100U/mL",
+      "genericName": "Long-Acting Insulin Pen",
+      "category": "Cold-Chain / Diabetes",
+      "unit": "vials",
+      "safetyStockDays": 6,
+      "unitCost": 22,
+      "storageCondition": "Refrigerated (2–8°C)"
+    },
+    {
+      "id": "med-oxy",
+      "code": "MED-OXY",
+      "name": "Oxytocin 10 IU/mL",
+      "genericName": "Maternal Uterotonic",
+      "category": "Maternal Health",
+      "unit": "ampoules",
+      "safetyStockDays": 6,
+      "unitCost": 3.2,
+      "storageCondition": "Refrigerated (2–8°C)"
+    },
+    {
+      "id": "med-para",
+      "code": "MED-PARA",
+      "name": "Paracetamol 500mg IV",
+      "genericName": "Acetaminophen Infusion",
+      "category": "Analgesic / Antipyretic",
+      "unit": "bottles",
+      "safetyStockDays": 5,
+      "unitCost": 2.8,
+      "storageCondition": "Ambient (15–25°C)"
+    },
+    {
+      "id": "med-ors",
+      "code": "MED-ORS",
+      "name": "ORS Rehydration Salts",
+      "genericName": "WHO Low-Osmolarity Oral Salts",
+      "category": "Pediatric / Emergency",
+      "unit": "sachets",
+      "safetyStockDays": 5,
+      "unitCost": 0.65,
+      "storageCondition": "Dry Ambient"
+    },
+    {
+      "id": "med-cef",
+      "code": "MED-CEF",
+      "name": "Ceftriaxone 1g Injection",
+      "genericName": "Broad-Spectrum Cephalosporin",
+      "category": "Critical Care Antibiotic",
+      "unit": "vials",
+      "safetyStockDays": 6,
+      "unitCost": 6.4,
+      "storageCondition": "Ambient (<25°C)"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "inv-fac-a-med-x",
+      "facilityId": "fac-a",
+      "medicineId": "med-x",
+      "batches": [
+        {
+          "id": "bat-a-mx-1",
+          "batchNumber": "MX-2026-041",
+          "quantity": 5,
+          "expiryDate": "2027-04-08",
+          "receivedDate": "2026-10-25"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-b-med-x",
+      "facilityId": "fac-b",
+      "medicineId": "med-x",
+      "committedUnits": 6,
+      "batches": [
+        {
+          "id": "bat-b-mx-1",
+          "batchNumber": "MX-2026-019",
+          "quantity": 42,
+          "expiryDate": "2027-01-12",
+          "receivedDate": "2026-08-21"
+        },
+        {
+          "id": "bat-b-mx-2",
+          "batchNumber": "MX-2026-088",
+          "quantity": 58,
+          "expiryDate": "2027-07-07",
+          "receivedDate": "2026-11-21"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-c-med-x",
+      "facilityId": "fac-c",
+      "medicineId": "med-x",
+      "batches": [
+        {
+          "id": "bat-c-mx-1",
+          "batchNumber": "MX-2026-052",
+          "quantity": 20,
+          "expiryDate": "2027-05-08",
+          "receivedDate": "2026-11-09"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-a-med-ins",
+      "facilityId": "fac-a",
+      "medicineId": "med-ins",
+      "batches": [
+        {
+          "id": "bat-a-ins-1",
+          "batchNumber": "INS-882A",
+          "quantity": 44,
+          "expiryDate": "2027-04-23",
+          "receivedDate": "2026-11-14"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-b-med-ins",
+      "facilityId": "fac-b",
+      "medicineId": "med-ins",
+      "batches": [
+        {
+          "id": "bat-b-ins-1",
+          "batchNumber": "INS-790B",
+          "quantity": 8,
+          "expiryDate": "2027-03-14",
+          "receivedDate": "2026-10-30"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 4
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-c-med-ins",
+      "facilityId": "fac-c",
+      "medicineId": "med-ins",
+      "batches": [
+        {
+          "id": "bat-c-ins-1",
+          "batchNumber": "INS-901C",
+          "quantity": 38,
+          "expiryDate": "2027-01-02",
+          "receivedDate": "2026-09-15"
+        },
+        {
+          "id": "bat-c-ins-2",
+          "batchNumber": "INS-944C",
+          "quantity": 46,
+          "expiryDate": "2027-05-23",
+          "receivedDate": "2026-11-25"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 1
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-d-med-ins",
+      "facilityId": "fac-d",
+      "medicineId": "med-ins",
+      "batches": [
+        {
+          "id": "bat-d-ins-1",
+          "batchNumber": "INS-811D",
+          "quantity": 7,
+          "expiryDate": "2027-03-29",
+          "receivedDate": "2026-11-09"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-a-med-oxy",
+      "facilityId": "fac-a",
+      "medicineId": "med-oxy",
+      "batches": [
+        {
+          "id": "bat-a-oxy-1",
+          "batchNumber": "OXY-401A",
+          "quantity": 30,
+          "expiryDate": "2027-04-28",
+          "receivedDate": "2026-11-19"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-b-med-oxy",
+      "facilityId": "fac-b",
+      "medicineId": "med-oxy",
+      "batches": [
+        {
+          "id": "bat-b-oxy-1",
+          "batchNumber": "OXY-212B",
+          "quantity": 55,
+          "expiryDate": "2026-12-29",
+          "receivedDate": "2026-09-05"
+        },
+        {
+          "id": "bat-b-oxy-2",
+          "batchNumber": "OXY-510B",
+          "quantity": 45,
+          "expiryDate": "2027-06-17",
+          "receivedDate": "2026-11-29"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-c-med-oxy",
+      "facilityId": "fac-c",
+      "medicineId": "med-oxy",
+      "batches": [
+        {
+          "id": "bat-c-oxy-1",
+          "batchNumber": "OXY-433C",
+          "quantity": 9,
+          "expiryDate": "2027-04-03",
+          "receivedDate": "2026-11-09"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 1
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 1
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-d-med-oxy",
+      "facilityId": "fac-d",
+      "medicineId": "med-oxy",
+      "batches": [
+        {
+          "id": "bat-d-oxy-1",
+          "batchNumber": "OXY-498D",
+          "quantity": 42,
+          "expiryDate": "2027-05-18",
+          "receivedDate": "2026-11-24"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-a-med-para",
+      "facilityId": "fac-a",
+      "medicineId": "med-para",
+      "batches": [
+        {
+          "id": "bat-a-par-1",
+          "batchNumber": "PAR-104A",
+          "quantity": 70,
+          "expiryDate": "2026-12-25",
+          "receivedDate": "2026-08-11"
+        },
+        {
+          "id": "bat-a-par-2",
+          "batchNumber": "PAR-380A",
+          "quantity": 60,
+          "expiryDate": "2027-06-27",
+          "receivedDate": "2026-11-27"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 3
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-b-med-para",
+      "facilityId": "fac-b",
+      "medicineId": "med-para",
+      "batches": [
+        {
+          "id": "bat-b-par-1",
+          "batchNumber": "PAR-299B",
+          "quantity": 90,
+          "expiryDate": "2027-06-07",
+          "receivedDate": "2026-11-19"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 5
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-c-med-para",
+      "facilityId": "fac-c",
+      "medicineId": "med-para",
+      "batches": [
+        {
+          "id": "bat-c-par-1",
+          "batchNumber": "PAR-311C",
+          "quantity": 36,
+          "expiryDate": "2027-06-02",
+          "receivedDate": "2026-11-14"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-b-med-ors",
+      "facilityId": "fac-b",
+      "medicineId": "med-ors",
+      "committedUnits": 20,
+      "batches": [
+        {
+          "id": "bat-b-ors-1",
+          "batchNumber": "ORS-620B",
+          "quantity": 260,
+          "expiryDate": "2027-08-06",
+          "receivedDate": "2026-11-24"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 6
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 7
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 6
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 8
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 6
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 6
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 7
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 6
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 7
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 6
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 6
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 7
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-c-med-ors",
+      "facilityId": "fac-c",
+      "medicineId": "med-ors",
+      "batches": [
+        {
+          "id": "bat-c-ors-1",
+          "batchNumber": "ORS-589C",
+          "quantity": 28,
+          "expiryDate": "2027-06-17",
+          "receivedDate": "2026-11-19"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 4
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-d-med-ors",
+      "facilityId": "fac-d",
+      "medicineId": "med-ors",
+      "batches": [
+        {
+          "id": "bat-d-ors-1",
+          "batchNumber": "ORS-601D",
+          "quantity": 110,
+          "expiryDate": "2027-07-17",
+          "receivedDate": "2026-11-29"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 4
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-a-med-cef",
+      "facilityId": "fac-a",
+      "medicineId": "med-cef",
+      "batches": [
+        {
+          "id": "bat-a-cef-1",
+          "batchNumber": "CEF-910A",
+          "quantity": 14,
+          "expiryDate": "2027-05-13",
+          "receivedDate": "2026-11-21"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 5
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 4
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-b-med-cef",
+      "facilityId": "fac-b",
+      "medicineId": "med-cef",
+      "batches": [
+        {
+          "id": "bat-b-cef-1",
+          "batchNumber": "CEF-912B",
+          "quantity": 24,
+          "expiryDate": "2027-05-28",
+          "receivedDate": "2026-11-25"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 4
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 3
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-c-med-cef",
+      "facilityId": "fac-c",
+      "medicineId": "med-cef",
+      "batches": [
+        {
+          "id": "bat-c-cef-1",
+          "batchNumber": "CEF-915C",
+          "quantity": 11,
+          "expiryDate": "2027-05-03",
+          "receivedDate": "2026-11-17"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    },
+    {
+      "id": "inv-fac-d-med-cef",
+      "facilityId": "fac-d",
+      "medicineId": "med-cef",
+      "batches": [
+        {
+          "id": "bat-d-cef-1",
+          "batchNumber": "CEF-918D",
+          "quantity": 18,
+          "expiryDate": "2027-05-23",
+          "receivedDate": "2026-11-23"
+        }
+      ],
+      "consumptionHistory": [
+        {
+          "date": "2026-11-25",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-26",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-27",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-11-28",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-29",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-11-30",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-01",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-02",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-03",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-04",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-05",
+          "unitsUsed": 3
+        },
+        {
+          "date": "2026-12-06",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-07",
+          "unitsUsed": 2
+        },
+        {
+          "date": "2026-12-08",
+          "unitsUsed": 2
+        }
+      ]
+    }
+  ],
+  "transfers": [],
+  "rejectedProposalKeys": [],
+  "activityLog": [
+    {
+      "id": "log-init-1",
+      "timestamp": "2026-12-09T15:15:45.097Z",
+      "type": "system",
+      "message": "Simulated regional network initialized with 4 healthcare facilities and 6 essential medicines."
+    }
+  ]
+}
