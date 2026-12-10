@@ -66,7 +66,7 @@ export default function ScenarioSimulator({ data, onDataUpdated, notify }) {
   }
 
   function applyPreset(preset) {
-    } else if (preset === 'med_x_transfer') {
+    if (preset === 'med_x_transfer') {
       const targetA = stockoutPredictions.find(
         (p) => p.facilityId === 'fac-a' && p.medicineId === 'med-x'
       );

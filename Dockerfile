@@ -22,5 +22,10 @@ RUN npm ci --omit=dev --no-audit --no-fund || npm install --omit=dev --no-audit 
 COPY server ./server
 COPY --from=builder /app/dist ./dist
 
+# Simulated data store lives on the container filesystem (reset via POST /api/reset);
+# mount a Cloud Run volume at /app/server/data to persist changes across restarts.
+ENV MEDSTOCK_STORE_PATH=/app/server/data/store.json
+
 EXPOSE 8080
 CMD ["node", "server/index.js"]
+

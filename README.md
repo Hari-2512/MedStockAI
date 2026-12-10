@@ -134,3 +134,10 @@ gcloud run deploy medstockai \
   --region us-central1 \
   --allow-unauthenticated
 ```
+
+### Notes for Cloud Run
+- The container listens on `PORT` (defaults to `8080`, matching Cloud Run's contract) and serves both the API and the built frontend from a single process.
+- Simulated data lives in a JSON file (`/app/server/data/store.json` inside the container). Cloud Run containers have an ephemeral filesystem: data written at runtime (transfers, inventory edits) resets when the container instance is recycled or scaled down. Clicking **Reset Demo Data** in the sidebar always restores the original scenario.
+- To persist runtime changes across restarts, mount a Cloud Run volume at `/app/server/data` (second-gen volume mounts) or point the `MEDSTOCK_STORE_PATH` environment variable at a writable mounted path.
+- Health check endpoint for readiness probes: `GET /api/health`.
+

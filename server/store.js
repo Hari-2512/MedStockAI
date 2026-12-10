@@ -5,7 +5,8 @@ import { createSeedData, todayISO } from './data/seed.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DEFAULT_STORE_PATH = path.join(__dirname, 'data', 'store.json');
+const DEFAULT_STORE_PATH =
+  process.env.MEDSTOCK_STORE_PATH || path.join(__dirname, 'data', 'store.json');
 
 export function ensureStore(storePath = DEFAULT_STORE_PATH) {
   const dir = path.dirname(storePath);
